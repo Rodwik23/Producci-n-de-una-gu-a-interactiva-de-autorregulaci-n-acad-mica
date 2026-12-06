@@ -1,0 +1,163 @@
+/* =========================================================
+   Guía interactiva de autorregulación académica
+   Paleta: rojo oscuro, naranja y blanco (claro y oscuro)
+   ========================================================= */
+
+/* ---------- 1. Variables de color (tema claro por defecto) ---------- */
+:root {
+  --red: #7a1020;
+  --red-2: #a3182c;
+  --orange: #f58220;
+  --bg: #fbf7f5;
+  --surface: #ffffff;
+  --text: #2a1a1d;
+  --muted: #6e5b5f;
+  --line: #ecdcd8;
+  --soft: #fff1e4;
+  --shadow: 0 6px 20px rgba(122, 16, 32, .08);
+  --radius: 14px;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+/* Tema oscuro: se activa con data-theme="dark" en <html> */
+[data-theme="dark"] {
+  --bg: #1b0f12;
+  --surface: #2a1619;
+  --text: #f6ecec;
+  --muted: #c7aeb2;
+  --line: #4a2a2f;
+  --soft: #3a2018;
+  --red: #e0505f;
+  --red-2: #ff7a86;
+  --shadow: 0 6px 20px rgba(0, 0, 0, .35);
+}
+
+/* ---------- 2. Base ---------- */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 1.05rem/1.65 var(--sans); transition: background .3s, color .3s;
+}
+main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+h1, h2, h3, h4 { font-family: var(--serif); line-height: 1.25; color: var(--red); }
+h1 { font-size: clamp(2rem, 6vw, 3.2rem); margin: .4rem 0 1rem; }
+h2 { font-size: clamp(1.5rem, 4vw, 2.1rem); border-left: 6px solid var(--orange); padding-left: .7rem; }
+h3 { font-size: 1.25rem; margin: 2rem 0 .8rem; }
+h4 { margin: 0 0 .4rem; color: var(--orange); }
+p { margin: 0 0 .9rem; }
+a { color: var(--red-2); }
+.muted { color: var(--muted); font-size: .95rem; }
+:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+
+/* ---------- 3. Barra superior ---------- */
+.topbar { position: sticky; top: 0; z-index: 10; background: var(--red); color: #fff; box-shadow: var(--shadow); }
+.topbar__row { display: flex; align-items: center; gap: .6rem; padding: .5rem .8rem; max-width: 1100px; margin: 0 auto; }
+.brand { background: none; border: 0; color: #fff; font: 700 1.05rem var(--serif); cursor: pointer; white-space: nowrap; }
+.tabs { display: flex; gap: .3rem; flex: 1; overflow-x: auto; scrollbar-width: none; }
+.tab {
+  background: transparent; color: #fff; border: 0; padding: .45rem .8rem; border-radius: 999px;
+  cursor: pointer; font: inherit; font-size: .92rem; white-space: nowrap; transition: background .2s;
+}
+.tab:hover { background: rgba(255, 255, 255, .18); }
+.tab.is-active { background: var(--orange); color: #2a1200; font-weight: 700; }
+.tab.is-done::after { content: " ✓"; }
+.icon-btn { background: rgba(255, 255, 255, .15); border: 0; border-radius: 50%; width: 38px; height: 38px; cursor: pointer; font-size: 1.1rem; }
+
+/* ---------- 4. Barras de progreso ---------- */
+.progress { height: 5px; background: rgba(255, 255, 255, .25); }
+.progress__bar { height: 100%; width: 0; background: var(--orange); transition: width .5s ease; }
+.progress--big, .progress--small { background: var(--line); border-radius: 99px; overflow: hidden; }
+.progress--big { height: 14px; }
+.progress--small { height: 8px; margin-top: 1rem; }
+
+/* ---------- 5. Paneles y entrada de sección ---------- */
+.panel[hidden] { display: none; }
+.panel { animation: fade .45s ease; }
+@keyframes fade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* ---------- 6. Inicio ---------- */
+.hero {
+  background: linear-gradient(135deg, var(--red), var(--red-2) 70%, var(--orange));
+  color: #fff; border-radius: 20px; padding: clamp(1.5rem, 5vw, 3rem); margin-bottom: 1.5rem; box-shadow: var(--shadow);
+}
+.hero h1 { color: #fff; }
+.lead { font-size: 1.15rem; max-width: 60ch; }
+.chip { display: inline-block; background: rgba(255, 255, 255, .2); padding: .25rem .8rem; border-radius: 99px; font-size: .85rem; }
+.steps { list-style: none; padding: 0; margin: 1rem 0 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.steps li { padding: .3rem .8rem; border-radius: 99px; background: var(--soft); font-size: .9rem; }
+.steps li.is-done { background: var(--orange); color: #2a1200; font-weight: 700; }
+
+/* ---------- 7. Tarjetas y rejillas ---------- */
+.grid { display: grid; gap: 1rem; margin-bottom: 1rem; }
+.grid--2 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.grid--3 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 1.1rem 1.3rem; box-shadow: var(--shadow); margin-bottom: 1rem;
+  transition: transform .2s, box-shadow .2s;
+}
+.grid .card { margin: 0; }
+.card:hover { transform: translateY(-2px); }
+.card p:last-child { margin-bottom: 0; }
+.card h3 { margin: 0 0 .4rem; font-size: 1.05rem; }
+.card--ok { border-left: 5px solid #2e9e63; }
+.card--warn { border-left: 5px solid var(--orange); }
+.card--article { border-top: 5px solid var(--red); }
+.card--quote { border-left: 5px solid var(--red-2); background: var(--soft); }
+.card--thesis { border: 2px solid var(--orange); }
+
+/* ---------- 8. Desplegables ---------- */
+.accordion { display: grid; gap: .6rem; margin-bottom: 1rem; }
+.acc { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+.acc summary { padding: .9rem 1.2rem; cursor: pointer; font-weight: 700; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+.acc summary::-webkit-details-marker { display: none; }
+.acc summary::after { content: "＋"; color: var(--orange); transition: transform .25s; }
+.acc[open] summary::after { transform: rotate(45deg); }
+.acc[open] summary { background: var(--soft); }
+.acc p { margin: 0; padding: 1rem 1.2rem; animation: fade .3s ease; }
+
+/* ---------- 9. Tiempo y semana ---------- */
+.bar-row { display: grid; grid-template-columns: 1.4fr 1.6fr auto; gap: .8rem; align-items: center; padding: .5rem 0; border-bottom: 1px dashed var(--line); }
+.bar-row:last-child { border: 0; }
+.bar { height: 10px; background: var(--line); border-radius: 99px; overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--orange), var(--red-2)); transition: width .9s ease; }
+.bar-row--total { font-weight: 700; color: var(--red); }
+.week { display: grid; grid-template-columns: repeat(5, 1fr); gap: .8rem; }
+.day { margin: 0; border-top: 4px solid var(--orange); font-size: .95rem; }
+
+/* ---------- 10. Seguimiento y formularios ---------- */
+.check { display: flex; gap: .7rem; align-items: center; padding: .5rem 0; cursor: pointer; }
+.check input { width: 20px; height: 20px; accent-color: var(--orange); }
+.q { display: block; font-weight: 700; color: var(--red); margin-bottom: .5rem; }
+.field {
+  width: 100%; font: inherit; color: var(--text); background: var(--bg);
+  border: 1.5px solid var(--line); border-radius: 10px; padding: .7rem .9rem; resize: vertical;
+}
+.field:focus { border-color: var(--orange); outline: none; box-shadow: 0 0 0 3px rgba(245, 130, 32, .25); }
+.saved { color: var(--muted); font-size: .9rem; transition: color .3s; }
+.saved.is-on { color: #2e9e63; font-weight: 700; }
+
+/* ---------- 11. Botones ---------- */
+.btn {
+  display: inline-block; background: var(--orange); color: #2a1200; border: 2px solid var(--orange);
+  padding: .7rem 1.5rem; border-radius: 999px; font: 700 1rem var(--sans); cursor: pointer;
+  text-decoration: none; transition: transform .15s, background .2s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: scale(.97); }
+.btn--ghost { background: transparent; color: var(--red-2); border-color: var(--red-2); }
+.btn.is-done { background: #2e9e63; border-color: #2e9e63; color: #fff; }
+.pager { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .8rem; margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+
+/* ---------- 12. Responsive ---------- */
+@media (max-width: 760px) {
+  .week { grid-template-columns: 1fr; }
+  .bar-row { grid-template-columns: 1fr auto; }
+  .bar-row .bar, .bar-row--total div { grid-column: 1 / -1; order: 3; }
+  .brand span { display: none; }
+  .pager .btn { flex: 1 1 100%; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

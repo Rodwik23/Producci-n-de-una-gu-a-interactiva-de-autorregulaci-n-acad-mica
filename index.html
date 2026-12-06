@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guía interactiva de autorregulación académica</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ========== BARRA SUPERIOR: navegación, progreso y tema ========== -->
+<header class="topbar">
+  <div class="topbar__row">
+    <button class="brand" data-go="inicio" aria-label="Ir al inicio">🎓 <span>Autorregulación</span></button>
+    <nav class="tabs" aria-label="Secciones">
+      <button class="tab" data-go="inicio">Inicio</button>
+      <button class="tab" data-go="fase1">Fase 1</button>
+      <button class="tab" data-go="fase2">Fase 2</button>
+      <button class="tab" data-go="fase3">Fase 3</button>
+      <button class="tab" data-go="ia">Uso de la IA</button>
+    </nav>
+    <button id="themeBtn" class="icon-btn" aria-label="Cambiar entre modo claro y oscuro">🌙</button>
+  </div>
+  <div class="progress" role="progressbar" aria-label="Progreso general" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <div class="progress__bar"></div>
+  </div>
+</header>
+
+<main>
+
+<!-- ========== INICIO ========== -->
+<section id="inicio" class="panel">
+  <div class="hero">
+    <p class="chip">Documento base para desarrollar el proyecto web</p>
+    <h1>Guía interactiva de autorregulación académica</h1>
+    <p class="lead">Esta guía reúne estrategias para planificar, desarrollar y evaluar el propio aprendizaje. El propósito es reconocer fortalezas y dificultades, establecer metas, aplicar técnicas de lectura y estudio, y revisar los resultados para realizar ajustes.</p>
+    <button class="btn" data-go="fase1">Comenzar la guía</button>
+  </div>
+
+  <div class="grid grid--3">
+    <article class="card"><h3>👤 Estudiante</h3><p>Marlon alexis ipia Garcia</p></article>
+    <article class="card"><h3>📘 Asignatura</h3><p>tecnicas de aprendizaje autonomo</p></article>
+    <article class="card"><h3>📅 Fecha</h3><input type="date" class="field" data-key="fecha" aria-label="Fecha"></article>
+  </div>
+
+  <article class="card">
+    <h3>Progreso general</h3>
+    <p class="muted" id="progressText">0 de 4 secciones completadas</p>
+    <div class="progress progress--big"><div class="progress__bar"></div></div>
+    <ul class="steps" id="stepList"></ul>
+  </article>
+</section>
+
+<!-- ========== FASE 1 ========== -->
+<section id="fase1" class="panel" hidden>
+  <h2>Fase 1. Planificación del aprendizaje</h2>
+
+  <h3>1.1. Reconocimiento de fortalezas</h3>
+  <div class="grid grid--2">
+    <article class="card card--ok"><p>🎬 Aprendo con mayor facilidad cuando utilizo recursos audiovisuales.</p></article>
+    <article class="card card--ok"><p>📝 Tengo un método personal de estudio: formulo preguntas, tomo apuntes, relaciono la información y elaboro un resumen para comprender lo aprendido.</p></article>
+    <article class="card card--ok"><p>🔗 Puedo relacionar información nueva con conocimientos que ya tengo y complementar lo que estoy aprendiendo.</p></article>
+    <article class="card card--ok"><p>🛠️ Se me facilita llevar algunos conocimientos teóricos a la práctica.</p></article>
+  </div>
+
+  <h3>1.2. Reconocimiento de dificultades</h3>
+  <div class="grid grid--3">
+    <article class="card card--warn"><p>⏳ Me cuesta organizar el tiempo que dedico al estudio.</p></article>
+    <article class="card card--warn"><p>📚 Tengo dificultades para comprender textos o temas extensos cuando no cuento con una guía.</p></article>
+    <article class="card card--warn"><p>🔍 A veces me cuesta identificar la idea principal de un texto académico.</p></article>
+  </div>
+
+  <h3>1.3. Metas de aprendizaje (propuesta de trabajo)</h3>
+  <p class="muted">Las siguientes metas se organizaron a partir de las dificultades identificadas. Conviene revisarlas y ajustar sus plazos de acuerdo con el calendario real de las asignaturas.</p>
+  <div class="accordion">
+    <details class="acc" open><summary>🗓️ Organización del tiempo</summary><p>Durante cuatro semanas, estudiar tres horas al día, de lunes a viernes, utilizando una planificación semanal para distribuir las actividades, priorizar pendientes y revisar el avance al finalizar cada jornada.</p></details>
+    <details class="acc"><summary>📖 Comprensión de textos</summary><p>Durante cuatro semanas, aplicar a los textos académicos una metodología por etapas: dividir la lectura, formular preguntas, consultar conceptos desconocidos, tomar apuntes, relacionar la información y elaborar un resumen.</p></details>
+    <details class="acc"><summary>💡 Identificación de ideas centrales</summary><p>Analizar al menos un texto académico por semana durante cuatro semanas e identificar en él las premisas, la tesis central y la conclusión.</p></details>
+  </div>
+
+  <h3>1.4. Organización del tiempo</h3>
+  <p class="muted">Mi disponibilidad propuesta es de tres horas diarias, cinco días a la semana. Para distribuir ese tiempo, puedo utilizar los siguientes bloques:</p>
+  <article class="card">
+    <!-- Cada fila: la barra es proporcional a los minutos (data-min respecto al bloque mayor, 60) -->
+    <div class="bar-row"><span>Estudio y comprensión del contenido</span><div class="bar"><i data-min="60"></i></div><b>60 minutos</b></div>
+    <div class="bar-row"><span>Lectura crítica y análisis del texto</span><div class="bar"><i data-min="45"></i></div><b>45 minutos</b></div>
+    <div class="bar-row"><span>Apuntes y elaboración de resumen</span><div class="bar"><i data-min="45"></i></div><b>45 minutos</b></div>
+    <div class="bar-row"><span>Repaso y autoevaluación</span><div class="bar"><i data-min="30"></i></div><b>30 minutos</b></div>
+    <div class="bar-row bar-row--total"><span>Total</span><div></div><b>180 minutos (3 horas)</b></div>
+  </article>
+
+  <h3>Distribución semanal sugerida</h3>
+  <div class="week">
+    <article class="card day"><h4>Lunes</h4><p>Organizar las actividades de la semana y estudiar contenidos nuevos.</p></article>
+    <article class="card day"><h4>Martes</h4><p>Realizar lectura crítica y formular preguntas sobre el texto.</p></article>
+    <article class="card day"><h4>Miércoles</h4><p>Investigar conceptos desconocidos y tomar apuntes.</p></article>
+    <article class="card day"><h4>Jueves</h4><p>Relacionar la información y elaborar un resumen.</p></article>
+    <article class="card day"><h4>Viernes</h4><p>Repasar, autoevaluar la comprensión y revisar el cumplimiento de las metas.</p></article>
+  </div>
+</section>
+
+<!-- ========== FASE 2 ========== -->
+<section id="fase2" class="panel" hidden>
+  <h2>Fase 2. Ejecución y seguimiento</h2>
+
+  <h3>2.1. Texto académico seleccionado</h3>
+  <article class="card card--article">
+    <p><b>Tema:</b> Ciencia de datos y análisis del rendimiento académico de los estudiantes.</p>
+    <p><b>Artículo:</b> “Educational Data Mining Techniques for Student Performance Prediction: Method Review and Comparison Analysis”.</p>
+    <p><b>Autores:</b> Yupei Zhang, Yue Yun, Rui An, Jiaqi Cui, Huan Dai y Xuequn Shang.</p>
+    <p><b>Publicación:</b> Frontiers in Psychology (2021).</p>
+    <p><a class="btn btn--ghost" href="https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2021.698490/full" target="_blank" rel="noopener">Abrir el artículo ↗</a></p>
+  </article>
+
+  <h3>2.2. Comprensión general del artículo</h3>
+  <article class="card">
+    <p>El artículo trata sobre el análisis de información de estudiantes de modalidades presencial, virtual y combinada, con el propósito de contribuir al mejoramiento del rendimiento académico. También plantea que la predicción del rendimiento estudiantil puede ser útil para los estudiantes, los profesores y los gestores académicos, porque puede aportar información para crear planes y fortalecer los procesos educativos.</p>
+    <p>Entiendo que la minería de datos educativos permite analizar la información de los estudiantes para encontrar patrones y contribuir a comprender o mejorar su rendimiento académico.</p>
+  </article>
+
+  <h3>2.3. Ideas y conceptos identificados</h3>
+  <div class="accordion">
+    <details class="acc"><summary>Minería de datos educativos</summary><p>Analiza información relacionada con los procesos educativos para identificar patrones que puedan ser útiles.</p></details>
+    <details class="acc"><summary>Predicción del rendimiento estudiantil</summary><p>Utiliza datos y métodos de análisis para estimar el posible rendimiento académico de los estudiantes.</p></details>
+    <details class="acc"><summary>Modalidades educativas</summary><p>La información puede proceder de entornos presenciales, virtuales o combinados.</p></details>
+    <details class="acc"><summary>Personas que pueden beneficiarse</summary><p>Estudiantes, profesores y gestores académicos pueden utilizar los resultados como apoyo para tomar decisiones y planificar acciones.</p></details>
+  </div>
+
+  <h3>2.4. Reflexión crítica personal</h3>
+  <article class="card card--quote">
+    <p>Considero que analizar el rendimiento académico de un estudiante podría ayudar significativamente a explorar posibles rutas de aprendizaje. Sin embargo, también es importante tener cuidado de que las predicciones no se alejen de lo que cada estudiante realmente necesita aprender.</p>
+    <p>Si un modelo detecta un posible bajo rendimiento, pero el estudiante está atravesando dificultades económicas, la universidad no debería limitarse a la predicción. También debería comunicarse con el estudiante para conocer sus circunstancias y ofrecerle un apoyo adecuado.</p>
+    <p>No todos los estudiantes necesitan el mismo tipo de ayuda. Por ejemplo, un estudiante que tiene dificultades económicas podría necesitar apoyo para cubrir necesidades básicas, mientras que otro que tiene dificultades para comprender los contenidos podría necesitar fortalecer sus estrategias de estudio. Por eso, las respuestas de la universidad deberían considerar las necesidades particulares.</p>
+    <p>También los modelos pueden generar conclusiones sesgadas si se interpretan de forma general y se asume que los estudiantes con características similares tienen los mismos problemas. Los datos pueden ayudar a detectar señales, pero no necesariamente explican las causas de cada situación.</p>
+  </article>
+
+  <h3>2.5. Identificación de la tesis central</h3>
+  <article class="card card--thesis">
+    <p>Considero que la idea central del artículo es que la minería de datos educativos y las técnicas de predicción del rendimiento académico permiten analizar información de los estudiantes para identificar patrones y generar información que sirva de apoyo a los estudiantes, profesores y gestores académicos. Para ello, se estudian datos procedentes de entornos presenciales, virtuales y combinados, así como diferentes métodos de análisis y predicción.</p>
+    <p>Esta es mi interpretación de la idea central a partir de la lectura realizada. Debo tener presente que la predicción funciona como una herramienta de apoyo y que sus resultados deben interpretarse teniendo en cuenta las circunstancias de cada estudiante.</p>
+  </article>
+
+  <h3>2.6. Seguimiento de la comprensión</h3>
+  <p>Durante la lectura puedo comprobar mi comprensión respondiendo preguntas, explicando con mis propias palabras los conceptos principales, identificando las ideas que no entiendo y revisando si puedo distinguir las premisas, la tesis central y la conclusión del artículo.</p>
+  <article class="card">
+    <p class="muted">Marca cada paso a medida que lo compruebes:</p>
+    <label class="check"><input type="checkbox" data-check="c1"> Respondo preguntas sobre el artículo</label>
+    <label class="check"><input type="checkbox" data-check="c2"> Explico con mis propias palabras los conceptos principales</label>
+    <label class="check"><input type="checkbox" data-check="c3"> Identifico las ideas que no entiendo</label>
+    <label class="check"><input type="checkbox" data-check="c4"> Distingo las premisas, la tesis central y la conclusión</label>
+    <div class="progress progress--small"><div class="progress__bar" id="checkBar"></div></div>
+    <p class="muted" id="checkText">0 de 4 pasos comprobados</p>
+  </article>
+</section>
+
+<!-- ========== FASE 3 ========== -->
+<section id="fase3" class="panel" hidden>
+  <h2>Fase 3. Autoevaluación y ajustes</h2>
+  <p>Esta sección se completará después de aplicar las estrategias de estudio. Se deben registrar los resultados obtenidos, las metas alcanzadas, las dificultades que continuaron y los cambios que sería necesario realizar.</p>
+  <p class="saved" id="savedMsg" aria-live="polite">Tus respuestas se guardan automáticamente en este navegador.</p>
+
+  <!-- Las respuestas iniciales son las del documento; cualquier edición se guarda en localStorage -->
+  <article class="card">
+    <label class="q" for="q1">¿Qué estrategias me ayudaron más a comprender el texto?</label>
+    <textarea id="q1" class="field" rows="5" data-key="q1">Las estrategias que más me ayudaron fueron dividir la información, formular preguntas y tratar de responderlas con mis propias palabras. También me sirvió tomar apuntes, relacionar las ideas y elaborar una explicación general del artículo. Las preguntas de orientación me ayudaron a profundizar en lo que estaba leyendo.</textarea>
+  </article>
+  <article class="card">
+    <label class="q" for="q2">¿Pude organizar el tiempo de estudio como lo había planeado? ¿Qué ocurrió?</label>
+    <textarea id="q2" class="field" rows="5" data-key="q2">Todavía no puedo afirmar que organicé todo mi tiempo como lo había planeado, porque esta actividad me permitió trabajar principalmente la lectura y el análisis del artículo. Sin embargo, pude reconocer que necesito distribuir mejor mis horas de estudio y establecer momentos específicos para leer, investigar conceptos, tomar apuntes y repasar.</textarea>
+  </article>
+  <article class="card">
+    <label class="q" for="q3">¿Logré identificar las premisas, la tesis central y la conclusión?</label>
+    <textarea id="q3" class="field" rows="5" data-key="q3">Logré comprender el propósito general del artículo y construir una interpretación de su idea central. Sin embargo, todavía necesito practicar más para diferenciar con seguridad las premisas, la tesis central y la conclusión, porque al principio tendía a confundir el propósito de los investigadores con la idea principal que desarrollan.</textarea>
+  </article>
+  <article class="card">
+    <label class="q" for="q4">¿Qué dificultades aparecieron durante el proceso?</label>
+    <textarea id="q4" class="field" rows="5" data-key="q4">Una de las dificultades fue comprender un texto académico extenso y reconocer cuáles eran sus ideas más importantes. También tuve que aclarar conceptos relacionados con la minería de datos educativos y la predicción del rendimiento académico. Otra dificultad fue identificar los posibles sesgos y comprender que una predicción no explica necesariamente las circunstancias de cada estudiante.</textarea>
+  </article>
+  <article class="card">
+    <label class="q" for="q5">¿Qué ajustes realizaré para mejorar mi aprendizaje?</label>
+    <textarea id="q5" class="field" rows="5" data-key="q5">Voy a continuar dividiendo los textos en partes y formulando preguntas antes de leer. También consultaré los conceptos que no conozca, tomaré apuntes y relacionaré la información antes de elaborar un resumen. Además, practicaré cada semana con un texto académico para identificar sus premisas, tesis central y conclusión, y revisaré mi planificación los viernes para ajustar el tiempo si es necesario.</textarea>
+  </article>
+
+  <h3>Registro de dificultades y logros</h3>
+  <div class="grid grid--2">
+    <article class="card card--warn"><label class="q" for="log1">Dificultades que continúan</label><textarea id="log1" class="field" rows="4" data-key="log1" placeholder="Escribe aquí las dificultades que sigas encontrando…"></textarea></article>
+    <article class="card card--ok"><label class="q" for="log2">Logros y metas alcanzadas</label><textarea id="log2" class="field" rows="4" data-key="log2" placeholder="Escribe aquí tus logros y metas alcanzadas…"></textarea></article>
+  </div>
+  <button class="btn btn--ghost" id="resetBtn">Restaurar textos originales del documento</button>
+</section>
+
+<!-- ========== USO CRÍTICO Y RESPONSABLE DE LA IA ========== -->
+<section id="ia" class="panel" hidden>
+  <h2>Uso crítico y responsable de la inteligencia artificial</h2>
+  <p>Esta sección debe documentar de forma transparente el uso de herramientas de inteligencia artificial. Completarla con las herramientas realmente utilizadas durante el desarrollo del proyecto.</p>
+
+  <div class="accordion">
+    <details class="acc" open><summary>🤖 Herramienta utilizada</summary><p>ChatGPT.</p></details>
+    <details class="acc"><summary>🎯 Propósito de uso</summary><p>Recibir orientación para comprender el artículo académico, organizar mis ideas y desarrollar el contenido de la guía de autorregulación.</p></details>
+    <details class="acc"><summary>💬 Instrucciones o preguntas realizadas</summary><p>Solicité preguntas para analizar el artículo, aclarar conceptos, reconocer su idea central y revisar mis reflexiones sobre la minería de datos y el rendimiento académico.</p></details>
+    <details class="acc"><summary>📥 Aportes que recibí</summary><p>Me ayudó a organizar las fortalezas y dificultades, proponer una estructura para las metas, aclarar algunos conceptos y profundizar mi análisis mediante preguntas.</p></details>
+    <details class="acc"><summary>✏️ Qué revisé, corregí o modifiqué</summary><p>Revisé las explicaciones y las adapté a lo que entendí del artículo. Las reflexiones sobre los sesgos, las dificultades económicas y los diferentes apoyos para cada estudiante las expresé a partir de mis propias ideas.</p></details>
+    <details class="acc"><summary>🧭 Por qué hice esos cambios</summary><p>Porque considero importante que el contenido represente lo que realmente comprendí y pienso. La inteligencia artificial me sirvió como orientación, pero revisé sus aportes para no aceptar información sin analizarla.</p></details>
+  </div>
+
+  <h3>Referencias</h3>
+  <article class="card">
+    <p>Zhang, Y., Yun, Y., An, R., Cui, J., Dai, H., &amp; Shang, X. (2021). Educational Data Mining Techniques for Student Performance Prediction: Method Review and Comparison Analysis. Frontiers in Psychology.</p>
+    <p><a href="https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2021.698490/full" target="_blank" rel="noopener">https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2021.698490/full</a></p>
+  </article>
+</section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
